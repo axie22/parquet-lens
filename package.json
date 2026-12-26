@@ -2,6 +2,7 @@
   "name": "parquet-lens",
   "version": "1.0.0",
   "description": "Browse local Parquet tables and inspect nested values and conversations.",
+  "license": "MIT",
   "main": "./src/extension.js",
   "scripts": {
     "build": "esbuild src/reader.mjs --bundle --platform=node --target=node18 --outfile=dist/reader.cjs",
