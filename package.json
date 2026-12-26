@@ -1,0 +1,67 @@
+{
+  "name": "parquet-lens",
+  "version": "1.0.0",
+  "description": "Browse local Parquet tables and inspect nested values and conversations.",
+  "main": "./src/extension.js",
+  "scripts": {
+    "build": "esbuild src/reader.mjs --bundle --platform=node --target=node18 --outfile=dist/reader.cjs",
+    "test": "npm run build && node --test test/*.test.js",
+    "package": "npm run build && vsce package --no-dependencies --allow-missing-repository --skip-license --out parquet-lens.vsix"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "hyparquet": "^1.35.3",
+    "hyparquet-compressors": "^1.1.5"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2"
+  },
+  "displayName": "Parquet Lens",
+  "publisher": "local-tools",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "parquetLens.open",
+        "title": "Open with Parquet Lens"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "parquetLens.open",
+          "when": "resourceExtname =~ /^\\.(parquet|parq|pq)$/i && !explorerResourceIsFolder",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "customEditors": [
+      {
+        "viewType": "parquetLens.table",
+        "displayName": "Parquet Lens",
+        "priority": "option",
+        "selector": [
+          {
+            "filenamePattern": "*.{parquet,parq,pq,PARQUET,PARQ,PQ}"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+:root {
+  --bg: var(--vscode-editor-background);
+  --bar: var(--vscode-sideBar-background, var(--bg));
+  --line: var(--vscode-panel-border, #8885);
+  --muted: var(--vscode-descriptionForeground);
+  --accent: var(--vscode-textLink-foreground);
+  --mono: var(--vscode-editor-font-family), monospace;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; padding: 0; height: 100vh; display: flex; flex-direction: column; background: var(--bg) }
+header, footer, section { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--bar) }
+header, section { border-bottom: 1px solid var(--line) }
+header { flex-wrap: wrap }
+svg, small, .boolean, .role { color: var(--accent) }
+button, input {
+  font: inherit; color: inherit; background: transparent; padding: 4px 8px;
+  min-height: 26px; border: 1px solid var(--line); border-radius: 4px;
+}
+button, summary, td { cursor: pointer }
+button:hover, button[aria-pressed=true] { background: var(--vscode-toolbar-hoverBackground) }
+button:disabled { opacity: .4; cursor: default }
+button:focus-visible, input:focus, td:focus-visible, td.selected {
+  outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px;
+}
+input { background: var(--vscode-input-background); color: var(--vscode-input-foreground); min-width: 0 }
+#filter { flex: 1 1 110px; max-width: 320px; margin-left: auto }
+#reload, #prev, #next, #close { font-size: 18px; line-height: 16px; width: 30px; padding: 0 }
+#status { padding: 12px; color: var(--muted); overflow-wrap: anywhere }
+#status.error { color: var(--vscode-errorForeground) }
+main { display: flex; flex: 1; min-height: 0 }
+#grid { flex: 1; min-width: 0; overflow: auto; scroll-padding: 50px 0 0 65px }
+table { border-spacing: 0; font: 12px var(--mono); white-space: nowrap; min-width: 100% }
+th, td {
+  height: 30px; padding: 6px 12px; text-align: left; max-width: 290px;
+  overflow: hidden; text-overflow: ellipsis; border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+th { background: var(--bar); position: sticky; z-index: 1 }
+thead th { top: 0; height: 48px; vertical-align: middle }
+th:first-child { left: 0; text-align: right; color: var(--muted); font-weight: normal }
+thead th:first-child { z-index: 3 }
+thead th { z-index: 2 }
+small { display: block; font-size: 11px; font-weight: normal; margin-top: 3px }
+tr:hover td { background: var(--vscode-list-hoverBackground) }
+td.selected, tr:hover td.selected { background: var(--vscode-editor-selectionBackground) }
+.null { color: var(--muted); font-style: italic }
+.numeric { text-align: right; font-variant-numeric: tabular-nums }
+.messages {
+  display: inline-block; padding: 0 5px; margin-right: 8px; border-radius: 3px;
+  color: var(--vscode-badge-foreground); background: var(--vscode-badge-background);
+}
+aside { width: clamp(330px, 40%, 720px); display: flex; flex-direction: column; border-left: 1px solid var(--line) }
+#title { margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#content { overflow: auto; padding: 14px; line-height: 1.55; overflow-wrap: anywhere }
+pre, p { margin: 0; white-space: pre-wrap }
+pre, .field { font: 12px/1.6 var(--mono) }
+.role { display: block; margin-bottom: 4px }
+p + .role { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line) }
+.field { padding: 5px 0 }
+.field .field { margin-left: 10px; padding-left: 12px; border-left: 1px solid var(--line) }
+.field small { display: inline; margin-left: 10px }
+footer { border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; flex-wrap: wrap }
+#range { margin-right: auto; color: var(--muted) }
+#page { width: 68px; text-align: center }
+@media (max-width: 800px) {
+  main { flex-direction: column }
+  aside { height: 48%; width: 100%; border-left: none; border-top: 1px solid var(--line) }
+  #grid { min-height: 0 }
+}
+@media (max-width: 480px) {
+  #summary, #range { flex: 1 0 80% }
+  header, footer, section { padding: 6px; gap: 5px }
+  #filter { max-width: none }
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{source}}; script-src 'nonce-{{nonce}}'">
+  <link rel="stylesheet" href="{{style}}">
+  <title>Parquet Lens</title>
+</head>
+<body>
+  <header>
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true">
+      <rect x="1" y="2" width="16" height="14" rx="2"/><path d="M1 7h16M1 11.5h16M6 7v9M11.5 7v9"/>
+    </svg>
+    <strong id="summary">Parquet Lens</strong>
+    <input id="filter" type="search" placeholder="Filter this page" aria-label="Filter this page" disabled>
+    <button id="schema" disabled aria-pressed="false">Schema</button>
+    <button id="reload" title="Reload from disk" aria-label="Reload from disk">↻</button>
+  </header>
+  <div id="status" role="status">Reading Parquet metadata…</div>
+  <main>
+    <div id="grid"><table aria-label="Parquet data"><thead></thead><tbody></tbody></table></div>
+    <aside hidden>
+      <section>
+        <strong id="title"></strong>
+        <button id="mode">JSON</button>
+        <button id="copy">Copy</button>
+        <button id="close" title="Close (Esc)" aria-label="Close">×</button>
+      </section>
+      <div id="content"></div>
+    </aside>
+  </main>
+  <footer>
+    <span id="range"></span>
+    <button id="prev" aria-label="Previous page" disabled>‹</button>
+    <label>Page <input id="page" type="number" min="1" value="1" disabled></label>
+    <span id="pages"></span>
+    <button id="next" aria-label="Next page" disabled>›</button>
+  </footer>
+  <script nonce="{{nonce}}" src="{{script}}"></script>
+</body>
+</html>
