@@ -1,6 +1,0 @@
-node_modules/**
-test/**
-src/reader.mjs
-package-lock.json
-.gitignore
-*.vsix

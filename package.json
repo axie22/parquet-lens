@@ -1,15 +1,46 @@
 {
   "name": "parquet-lens",
   "version": "1.0.0",
-  "description": "Browse local Parquet tables and inspect nested values and conversations.",
+  "description": "Browse Apache Parquet files in a read-only table, explore nested schemas, and inspect conversations as messages or JSON.",
   "license": "MIT",
+  "author": "axie22",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/axie22/parquet-lens.git"
+  },
+  "homepage": "https://github.com/axie22/parquet-lens#readme",
+  "bugs": {
+    "url": "https://github.com/axie22/parquet-lens/issues"
+  },
+  "icon": "media/icon.png",
   "main": "./src/extension.js",
+  "files": [
+    "src/extension.js",
+    "dist/reader.cjs",
+    "media/icon.png",
+    "media/index.html",
+    "media/style.css",
+    "media/view.js",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.txt"
+  ],
   "scripts": {
+    "vscode:prepublish": "npm run build",
     "build": "esbuild src/reader.mjs --bundle --platform=node --target=node18 --outfile=dist/reader.cjs",
     "test": "npm run build && node --test test/*.test.js",
-    "package": "npm run build && vsce package --no-dependencies --allow-missing-repository --skip-license --out parquet-lens.vsix"
+    "package": "vsce package --no-dependencies --githubBranch main --out parquet-lens.vsix"
   },
-  "keywords": [],
+  "keywords": [
+    "parquet",
+    "apache parquet",
+    "data viewer",
+    "table",
+    "schema",
+    "nested data",
+    "datasets"
+  ],
   "type": "commonjs",
   "dependencies": {
     "hyparquet": "^1.35.3",
@@ -26,7 +57,8 @@
     "vscode": "^1.90.0"
   },
   "categories": [
-    "Other"
+    "Data Science",
+    "Visualization"
   ],
   "capabilities": {
     "untrustedWorkspaces": {
